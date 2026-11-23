@@ -48,6 +48,13 @@ describe('compact numbers', () => {
     expect(formatCompact(4.5e12, 'bn')).toBe('৪.৫০ লাখ কোটি')
     expect(formatCompact(5000, 'bn')).toBe('৫.০০ হাজার')
   })
+  it('moves up a step when rounding reaches the next one', () => {
+    expect(formatCompact(999_960, 'en')).toBe('1.00 million')
+    expect(formatCompact(999_960_000, 'en', 'short')).toBe('1.00bn')
+    expect(formatCompact(-999_960, 'en')).toBe('-1.00 million')
+    expect(formatCompact(99_999, 'bn')).toBe('১.০০ লাখ')
+    expect(formatCompact(999_400, 'en')).toBe('999.4 thousand')
+  })
   it('million/billion in English, long and short', () => {
     expect(formatCompact(175686899, 'en')).toBe('175.7 million')
     expect(formatCompact(33879048131, 'en')).toBe('33.9 billion')

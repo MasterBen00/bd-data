@@ -39,6 +39,28 @@ export function formatNumber(n: number, lang: Lang, decimals = 0): string {
 const scaledDecimals = (v: number) => (Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 10 ? 1 : 2)
 
 /**
+ * Picks the largest step the value reaches, moving up one step when rounding would
+ * reach the next one (so 999,960 is "1.0 million", not "1,000.0 thousand").
+ */
+function pickStep<T extends [number, ...string[]]>(n: number, steps: T[], decimals?: number): { step: T; v: number; dec: number } | null {
+  const a = Math.abs(n)
+  for (let i = 0; i < steps.length; i++) {
+    const div = steps[i][0]
+    if (a < div) continue
+    const v = n / div
+    const dec = decimals ?? scaledDecimals(v)
+    const rounded = Math.abs(Number(v.toFixed(dec)))
+    if (i > 0 && rounded * div >= steps[i - 1][0]) {
+      const up = steps[i - 1]
+      const uv = n / up[0]
+      return { step: up, v: uv, dec: decimals ?? scaledDecimals(uv) }
+    }
+    return { step: steps[i], v, dec }
+  }
+  return null
+}
+
+/**
  * Compact large numbers.
  * English: 456.3 billion / 175.7 million (style 'long') or 456.3bn / 175.7m (style 'short').
  * Bangla: হাজার / লাখ / কোটি / লাখ কোটি, e.g. 175,686,899 -> ১৭.৫৭ কোটি.
@@ -53,12 +75,8 @@ export function formatCompact(n: number, lang: Lang, style: 'long' | 'short' = '
       [1e5, 'লাখ'],
       [1e3, 'হাজার'],
     ]
-    for (const [div, word] of steps) {
-      if (a >= div) {
-        const v = n / div
-        return `${formatNumber(v, 'bn', decimals ?? scaledDecimals(v))} ${word}`
-      }
-    }
+    const hit = pickStep(n, steps, decimals)
+    if (hit) return `${formatNumber(hit.v, 'bn', hit.dec)} ${hit.step[1]}`
     return formatNumber(n, 'bn', decimals ?? (a < 10 && a % 1 ? 2 : 0))
   }
   const steps: [number, string, string][] = [
@@ -67,12 +85,8 @@ export function formatCompact(n: number, lang: Lang, style: 'long' | 'short' = '
     [1e6, ' million', 'm'],
     [1e3, ' thousand', 'k'],
   ]
-  for (const [div, long, short] of steps) {
-    if (a >= div) {
-      const v = n / div
-      return formatNumber(v, 'en', decimals ?? scaledDecimals(v)) + (style === 'long' ? long : short)
-    }
-  }
+  const hit = pickStep(n, steps, decimals)
+  if (hit) return formatNumber(hit.v, 'en', hit.dec) + (style === 'long' ? hit.step[1] : hit.step[2])
   return formatNumber(n, 'en', decimals ?? (a < 10 && a % 1 ? 2 : 0))
 }
 

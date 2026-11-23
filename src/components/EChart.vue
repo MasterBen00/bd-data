@@ -10,22 +10,29 @@ const props = withDefaults(defineProps<{ option: Record<string, unknown> | null;
 const el = ref<HTMLDivElement>()
 const chart = shallowRef<ECharts | null>(null)
 let ro: ResizeObserver | null = null
+let disposed = false
+// One shared init: an option change while ECharts is still loading must not init twice.
+let initing: Promise<void> | null = null
+
+async function init() {
+  const echarts = (await import('../charts/echarts')).default
+  if (!el.value || disposed) return
+  chart.value = echarts.init(el.value, undefined, { renderer: 'canvas' })
+  ro = new ResizeObserver(() => chart.value?.resize())
+  ro.observe(el.value)
+}
 
 async function render() {
   if (!el.value || !props.option) return
-  if (!chart.value) {
-    const echarts = (await import('../charts/echarts')).default
-    if (!el.value) return
-    chart.value = echarts.init(el.value, undefined, { renderer: 'canvas' })
-    ro = new ResizeObserver(() => chart.value?.resize())
-    ro.observe(el.value)
-  }
-  chart.value.setOption(props.option, { notMerge: true })
+  if (!chart.value) await (initing ??= init())
+  if (!props.option || disposed) return
+  chart.value?.setOption(props.option, { notMerge: true })
 }
 
 onMounted(render)
 watch(() => props.option, render)
 onBeforeUnmount(() => {
+  disposed = true
   ro?.disconnect()
   chart.value?.dispose()
 })
