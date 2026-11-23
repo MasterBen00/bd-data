@@ -40,7 +40,7 @@
     {
       "binding": "DB",
       "database_name": "bd-data-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "205e6634-3970-4a70-86b1-f7b75e10ffb4",
       "migrations_dir": "migrations"
     }
   ],
