@@ -59,6 +59,8 @@ async function cached(
     const hit = await cache.match(key)
     if (hit) {
       const r = new Response(hit.body, hit)
+      // The stored copy carries the edge TTL; browsers get the short one, as on a MISS.
+      r.headers.set('cache-control', `public, max-age=${browserTtl}`)
       r.headers.set('x-cache', 'HIT')
       return r
     }
@@ -90,7 +92,7 @@ app.get('/api/summary', (c) =>
     })
     if (!items.length) return null
     return JSON.stringify({ items, fx: await latestFx(c.env) })
-  }, 60, () => c.env.DB.prepare("SELECT (SELECT MAX(fetched_at) FROM wb_series) || '|' || (SELECT MAX(date) FROM fx_rates) AS v").first<string>('v')),
+  }, 60, () => c.env.DB.prepare("SELECT coalesce((SELECT MAX(fetched_at) FROM wb_series), '') || '|' || coalesce((SELECT MAX(date) FROM fx_rates), '') AS v").first<string>('v')),
 )
 
 app.get('/api/indicator/:file{[a-z0-9-]+\\.csv}', async (c) => {
@@ -163,7 +165,7 @@ app.get('/api/fx', (c) =>
       return JSON.stringify({ provider: FX_PROVIDER, currencies: FX_CURRENCIES, latest: await latestFx(c.env), series })
     },
     600,
-    () => c.env.DB.prepare("SELECT (SELECT MAX(fetched_at) FROM wb_series) || '|' || (SELECT MAX(date) FROM fx_rates) AS v").first<string>('v'),
+    () => c.env.DB.prepare("SELECT coalesce((SELECT MAX(fetched_at) FROM wb_series), '') || '|' || coalesce((SELECT MAX(date) FROM fx_rates), '') AS v").first<string>('v'),
   ),
 )
 
@@ -181,6 +183,13 @@ app.get('/api/status', async (c) => {
   )
 })
 
+/** Constant-time string comparison (hash both sides so lengths don't leak either). */
+async function safeEqual(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder()
+  const [ha, hb] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(a)), crypto.subtle.digest('SHA-256', enc.encode(b))])
+  return crypto.subtle.timingSafeEqual(ha, hb)
+}
+
 /**
  * Runs one cron tick on demand (e.g. right after the first deploy, to fill D1 sooner).
  * Disabled unless the REFRESH_TOKEN secret is set.
@@ -188,7 +197,7 @@ app.get('/api/status', async (c) => {
 app.post('/api/admin/refresh', async (c) => {
   const token = c.env.REFRESH_TOKEN
   if (!token) return c.json({ error: 'Not enabled' }, 404)
-  if (c.req.header('authorization') !== `Bearer ${token}`) return c.json({ error: 'Unauthorized' }, 401)
+  if (!(await safeEqual(c.req.header('authorization') ?? '', `Bearer ${token}`))) return c.json({ error: 'Unauthorized' }, 401)
   return c.json({ ran: await runTick(c.env) })
 })
 
