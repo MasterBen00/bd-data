@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bd-data",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Lets a bare `npx wrangler deploy` (e.g. Cloudflare's Git builds) work from a clean
+  // checkout: wrangler runs this first, so dist/client always exists.
+  "build": { "command": "npm run build:only" },
+
+  // The Vue SPA. The Worker runs first only where it has work to do: the JSON API,
+  // embeds (framing headers), and page routes that get per-page SEO tags.
+  // Everything else (JS, CSS, fonts, OG images) is served straight from assets.
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/embed/*",
+      "/indicator/*",
+      "/topic/*",
+      "/compare",
+      "/fuel",
+      "/fx",
+      "/sources",
+      "/sitemap.xml"
+    ]
+  },
+
+  // One hourly cron does all upstream fetching in small steps (Free plan: 10 ms CPU):
+  // daily FX rates (skipped once today's are stored) and ~4 World Bank indicators per
+  // run whose copy is older than 7 days, so the catalog refreshes weekly.
+  "triggers": { "crons": ["17 * * * *"] },
+
+  // Run `npx wrangler d1 create bd-data-db` and paste the database_id it prints here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bd-data-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Optional secret (never in this file): REFRESH_TOKEN enables POST /api/admin/refresh
+  // to run a cron tick on demand. Locally it comes from .dev.vars.
+
+  "routes": [{ "pattern": "data.baniamin.com", "custom_domain": true }]
+}

@@ -1,0 +1,113 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/hind-siliguri/bengali-400.css';
+@import '@fontsource/hind-siliguri/bengali-600.css';
+@import '../tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: 'Inter Variable', 'Hind Siliguri', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:root[lang='bn'] body {
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+}
+#embed {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 10px;
+  gap: 8px;
+}
+.e-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.e-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque Variable', 'Hind Siliguri', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+:root[lang='bn'] .e-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
+}
+.e-latest {
+  font-family: 'JetBrains Mono Variable', 'Hind Siliguri', monospace;
+  font-size: 0.8rem;
+  color: var(--c-muted);
+}
+.e-latest b {
+  color: var(--c-text);
+  font-weight: 600;
+}
+.e-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.75rem;
+  color: var(--c-muted);
+}
+.e-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.e-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  display: inline-block;
+}
+.e-chart {
+  flex: 1;
+  min-height: 160px;
+}
+.e-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 0.6875rem;
+  color: var(--c-muted);
+  border-top: 1px solid var(--c-line);
+  padding-top: 8px;
+}
+.e-foot a {
+  color: var(--c-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 2px;
+}
+.e-foot a:hover {
+  color: var(--c-text);
+}
+.e-brand {
+  font-weight: 600;
+  color: var(--c-text) !important;
+  text-decoration: none !important;
+  background: linear-gradient(100deg, #7c6cff, #5b8cff 45%, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.e-msg {
+  margin: auto;
+  color: var(--c-muted);
+  font-size: 0.875rem;
+}

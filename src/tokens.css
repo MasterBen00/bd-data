@@ -1,0 +1,56 @@
+/* ---- Midnight Signal tokens ---------------------------------------------- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-ink: #07080d;
+  --c-surface: #0f111b;
+  --c-surface-2: #151826;
+  --c-raised: #1a1e2f;
+  --c-line: rgb(238 240 248 / 0.08);
+  --c-line-strong: rgb(238 240 248 / 0.16);
+  --c-text: #eef0f8;
+  --c-muted: #a4a9c0;
+  --c-faint: #6c718b;
+  --c-grid: rgb(238 240 248 / 0.045);
+  --c-glow-a: rgb(124 108 255 / 0.22);
+  --c-glow-b: rgb(34 211 238 / 0.13);
+  --c-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  /* data colours (validated with the dataviz palette checks against each surface) */
+  --c-bd: #20a272;
+  --c-bd-red: #f42a41;
+  --c-ind: #b8843f;
+  --c-pak: #5b8fd6;
+  --c-lka: #c9699f;
+  --c-vnm: #86993a;
+  --c-npl: #9479f0;
+  --c-sas: #8f94ab;
+  --c-up: #4ade80;
+  --c-down: #fb7185;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-ink: #f5f6fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #f0f1f8;
+  --c-raised: #e8eaf4;
+  --c-line: rgb(15 17 27 / 0.08);
+  --c-line-strong: rgb(15 17 27 / 0.16);
+  --c-text: #0f111b;
+  --c-muted: #555a73;
+  --c-faint: #8a8fa8;
+  --c-grid: rgb(15 17 27 / 0.05);
+  --c-glow-a: rgb(124 108 255 / 0.16);
+  --c-glow-b: rgb(34 211 238 / 0.12);
+  --c-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 24px 60px -28px rgb(32 36 80 / 0.25);
+  --c-bd: #007653;
+  --c-bd-red: #d9152c;
+  --c-ind: #a86b1d;
+  --c-pak: #2f5fa8;
+  --c-lka: #a3437a;
+  --c-vnm: #5f7418;
+  --c-npl: #6a4fd0;
+  --c-sas: #6c718b;
+  --c-up: #15803d;
+  --c-down: #be123c;
+}

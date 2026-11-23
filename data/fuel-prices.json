@@ -1,0 +1,753 @@
+{
+  "about": "Official retail fuel price changes in Bangladesh. One entry per product per change; a product is omitted on dates its price did not change. Petroleum prices are retail in BDT per litre; LPG is the BERC-set retail price in BDT per kg (incl. VAT). Every entry must cite a source page that states the number. See README: Adding fuel-price entries.",
+  "last_reviewed": "2026-11-23",
+  "entries": [
+    {
+      "date": "2021-11-04",
+      "product": "diesel",
+      "price": 80,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/diesel-kerosene-prices-increased-tk15-litre-324988",
+      "publisher": "The Business Standard",
+      "quote": "Customers will have to pay Tk80 for per litre of diesel or kerosene from Thursday",
+      "cross_check_url": "https://en.prothomalo.com/amp/story/business/local/diesel-kerosene-prices-raised-to-tk-80-per-litre"
+    },
+    {
+      "date": "2021-11-04",
+      "product": "kerosene",
+      "price": 80,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/diesel-kerosene-prices-increased-tk15-litre-324988",
+      "publisher": "The Business Standard",
+      "quote": "Customers will have to pay Tk80 for per litre of diesel or kerosene from Thursday",
+      "cross_check_url": "https://en.prothomalo.com/amp/story/business/local/diesel-kerosene-prices-raised-to-tk-80-per-litre"
+    },
+    {
+      "date": "2022-08-06",
+      "product": "octane",
+      "price": 135,
+      "unit": "litre",
+      "source_url": "https://www.thedailystar.net/environment/natural-resources/energy/news/fuel-price-goes-octane-tk-135-litre-petrol-tk-130-effective-tomorrow-3088646",
+      "publisher": "The Daily Star",
+      "quote": "Octane per litre is Tk 135 and petrol is Tk 130, according to the Energy Division",
+      "cross_check_url": "https://old.thefinancialexpress.com.bd/national/prices-of-all-fuel-oils-raised-1659751903?amp=true"
+    },
+    {
+      "date": "2022-08-06",
+      "product": "petrol",
+      "price": 130,
+      "unit": "litre",
+      "source_url": "https://www.thedailystar.net/environment/natural-resources/energy/news/fuel-price-goes-octane-tk-135-litre-petrol-tk-130-effective-tomorrow-3088646",
+      "publisher": "The Daily Star",
+      "quote": "Octane per litre is Tk 135 and petrol is Tk 130, according to the Energy Division",
+      "cross_check_url": "https://old.thefinancialexpress.com.bd/national/prices-of-all-fuel-oils-raised-1659751903?amp=true"
+    },
+    {
+      "date": "2022-08-06",
+      "product": "diesel",
+      "price": 114,
+      "unit": "litre",
+      "source_url": "https://www.thedailystar.net/environment/natural-resources/energy/news/fuel-price-goes-octane-tk-135-litre-petrol-tk-130-effective-tomorrow-3088646",
+      "publisher": "The Daily Star",
+      "quote": "the retail prices of diesel and kerosene within 40km of fuel depots is now Tk 114 per litre",
+      "cross_check_url": "https://old.thefinancialexpress.com.bd/national/prices-of-all-fuel-oils-raised-1659751903?amp=true"
+    },
+    {
+      "date": "2022-08-06",
+      "product": "kerosene",
+      "price": 114,
+      "unit": "litre",
+      "source_url": "https://www.thedailystar.net/environment/natural-resources/energy/news/fuel-price-goes-octane-tk-135-litre-petrol-tk-130-effective-tomorrow-3088646",
+      "publisher": "The Daily Star",
+      "quote": "the retail prices of diesel and kerosene within 40km of fuel depots is now Tk 114 per litre",
+      "cross_check_url": "https://old.thefinancialexpress.com.bd/national/prices-of-all-fuel-oils-raised-1659751903?amp=true"
+    },
+    {
+      "date": "2022-08-30",
+      "product": "octane",
+      "price": 130,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-cuts-fuel-prices-by-tk-5litre-1661796881",
+      "publisher": "The Financial Express",
+      "quote": "New octane price is Tk 130 per litre instead of the previous Tk 135 per litre",
+      "cross_check_url": "https://www.thedailystar.net/node/3106191",
+      "note": "Announced 29 Aug 2022; The Daily Star says \"from today\" (29 Aug) while The Financial Express says the prices took effect after Monday midnight (30 Aug)."
+    },
+    {
+      "date": "2022-08-30",
+      "product": "petrol",
+      "price": 125,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-cuts-fuel-prices-by-tk-5litre-1661796881",
+      "publisher": "The Financial Express",
+      "quote": "petrol price is now Tk 125 per litre instead of the previous Tk 130 per litre",
+      "cross_check_url": "https://www.thedailystar.net/node/3106191",
+      "note": "Announced 29 Aug 2022; The Daily Star says \"from today\" (29 Aug) while The Financial Express says the prices took effect after Monday midnight (30 Aug)."
+    },
+    {
+      "date": "2022-08-30",
+      "product": "diesel",
+      "price": 109,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-cuts-fuel-prices-by-tk-5litre-1661796881",
+      "publisher": "The Financial Express",
+      "quote": "the new price of diesel and kerosene is Tk 109 per litre",
+      "cross_check_url": "https://www.thedailystar.net/node/3106191",
+      "note": "Announced 29 Aug 2022; The Daily Star says \"from today\" (29 Aug) while The Financial Express says the prices took effect after Monday midnight (30 Aug)."
+    },
+    {
+      "date": "2022-08-30",
+      "product": "kerosene",
+      "price": 109,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-cuts-fuel-prices-by-tk-5litre-1661796881",
+      "publisher": "The Financial Express",
+      "quote": "the new price of diesel and kerosene is Tk 109 per litre",
+      "cross_check_url": "https://www.thedailystar.net/node/3106191",
+      "note": "Announced 29 Aug 2022; The Daily Star says \"from today\" (29 Aug) while The Financial Express says the prices took effect after Monday midnight (30 Aug)."
+    },
+    {
+      "date": "2023-08-02",
+      "product": "lpg",
+      "price": 94.96,
+      "unit": "kg",
+      "source_url": "https://unb.com.bd/category/Bangladesh/12-kg-lpg-price-goes-up-by-tk-141-in-august/119726",
+      "publisher": "UNB",
+      "quote": "Price of Liquefied Petroleum Gas (LPG) has been increased to Tk 94.96 per kg for the month of August",
+      "cross_check_url": "https://today.thefinancialexpress.com.bd/print/berc-raises-lpg-prices-1690999819"
+    },
+    {
+      "date": "2024-03-03",
+      "product": "lpg",
+      "price": 123.52,
+      "unit": "kg",
+      "source_url": "https://www.tbsnews.net/node/802546",
+      "publisher": "The Business Standard",
+      "quote": "setting the new rate at Tk123.52 per kg"
+    },
+    {
+      "date": "2024-03-08",
+      "product": "octane",
+      "price": 126,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-sets-new-automated-prices-of-petroleum-fuels/132175",
+      "publisher": "UNB",
+      "quote": "the price of octane was set at Tk 126",
+      "cross_check_url": "https://www.thedailystar.net/node/3561246",
+      "note": "First prices under the automatic (formula-based) pricing system; announced 7 Mar 2024, effective 8 Mar."
+    },
+    {
+      "date": "2024-03-08",
+      "product": "petrol",
+      "price": 122,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-sets-new-automated-prices-of-petroleum-fuels/132175",
+      "publisher": "UNB",
+      "quote": "The price of petrol was fixed at Tk 122",
+      "cross_check_url": "https://www.thedailystar.net/node/3561246",
+      "note": "First prices under the automatic (formula-based) pricing system; announced 7 Mar 2024, effective 8 Mar."
+    },
+    {
+      "date": "2024-03-08",
+      "product": "diesel",
+      "price": 108.25,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-sets-new-automated-prices-of-petroleum-fuels/132175",
+      "publisher": "UNB",
+      "quote": "the new price of diesel and kerosene was set at Tk 108.25 per litre",
+      "cross_check_url": "https://www.thedailystar.net/node/3561246",
+      "note": "First prices under the automatic (formula-based) pricing system; announced 7 Mar 2024, effective 8 Mar."
+    },
+    {
+      "date": "2024-03-08",
+      "product": "kerosene",
+      "price": 108.25,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-sets-new-automated-prices-of-petroleum-fuels/132175",
+      "publisher": "UNB",
+      "quote": "the new price of diesel and kerosene was set at Tk 108.25 per litre",
+      "cross_check_url": "https://www.thedailystar.net/node/3561246",
+      "note": "First prices under the automatic (formula-based) pricing system; announced 7 Mar 2024, effective 8 Mar."
+    },
+    {
+      "date": "2024-04-01",
+      "product": "diesel",
+      "price": 106,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/diesel-kerosene-prices-slashed-tk225-litre-april-819746",
+      "publisher": "The Business Standard",
+      "quote": "per litre diesel and kerosene will be sold at Tk106 in April, a Tk2.25 drop from March prices",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/343104/govt-cuts-prices-of-diesel-kerosene-by-tk-2.25"
+    },
+    {
+      "date": "2024-04-01",
+      "product": "kerosene",
+      "price": 106,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/diesel-kerosene-prices-slashed-tk225-litre-april-819746",
+      "publisher": "The Business Standard",
+      "quote": "per litre diesel and kerosene will be sold at Tk106 in April, a Tk2.25 drop from March prices",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/343104/govt-cuts-prices-of-diesel-kerosene-by-tk-2.25"
+    },
+    {
+      "date": "2024-05-01",
+      "product": "octane",
+      "price": 128.5,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/govt-hikes-diesel-price-tk1-litre-petrol-and-octane-tk250-840346",
+      "publisher": "The Business Standard",
+      "quote": "the prices of petrol and octane have been hiked by Tk2.50 per litre to Tk124.50 and Tk128.50 respectively",
+      "cross_check_url": "https://bdnews24.com/business/5f5c6b4d5925"
+    },
+    {
+      "date": "2024-05-01",
+      "product": "petrol",
+      "price": 124.5,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/govt-hikes-diesel-price-tk1-litre-petrol-and-octane-tk250-840346",
+      "publisher": "The Business Standard",
+      "quote": "the prices of petrol and octane have been hiked by Tk2.50 per litre to Tk124.50 and Tk128.50 respectively",
+      "cross_check_url": "https://bdnews24.com/business/5f5c6b4d5925"
+    },
+    {
+      "date": "2024-05-01",
+      "product": "diesel",
+      "price": 107,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/govt-hikes-diesel-price-tk1-litre-petrol-and-octane-tk250-840346",
+      "publisher": "The Business Standard",
+      "quote": "The government has increased the diesel price by Tk1 to Tk107 per litre for the month of May.",
+      "cross_check_url": "https://bdnews24.com/business/5f5c6b4d5925"
+    },
+    {
+      "date": "2024-05-01",
+      "product": "kerosene",
+      "price": 107,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/business/5f5c6b4d5925",
+      "publisher": "bdnews24.com",
+      "quote": "Diesel and kerosene prices have been raised by Tk 1 to Tk 107 a litre."
+    },
+    {
+      "date": "2024-06-01",
+      "product": "octane",
+      "price": 131,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-raises-fuel-prices-to-adjust-with-intl-market-1717177994",
+      "publisher": "The Financial Express",
+      "quote": "The adjusted current price of octane is Tk 131 per liter",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/350674/diesel-price-reduced-octane-and-petrol-unchanged"
+    },
+    {
+      "date": "2024-06-01",
+      "product": "petrol",
+      "price": 127,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-raises-fuel-prices-to-adjust-with-intl-market-1717177994",
+      "publisher": "The Financial Express",
+      "quote": "the price of petrol is Tk 127 per liter after an increase of Tk 2.50 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/350674/diesel-price-reduced-octane-and-petrol-unchanged"
+    },
+    {
+      "date": "2024-06-01",
+      "product": "diesel",
+      "price": 107.75,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-raises-fuel-prices-to-adjust-with-intl-market-1717177994",
+      "publisher": "The Financial Express",
+      "quote": "the newly adjusted price of diesel and kerosene is Tk 107.75 per liter",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/350674/diesel-price-reduced-octane-and-petrol-unchanged"
+    },
+    {
+      "date": "2024-06-01",
+      "product": "kerosene",
+      "price": 107.75,
+      "unit": "litre",
+      "source_url": "https://today.thefinancialexpress.com.bd/print/govt-raises-fuel-prices-to-adjust-with-intl-market-1717177994",
+      "publisher": "The Financial Express",
+      "quote": "the newly adjusted price of diesel and kerosene is Tk 107.75 per liter",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/350674/diesel-price-reduced-octane-and-petrol-unchanged"
+    },
+    {
+      "date": "2024-07-01",
+      "product": "diesel",
+      "price": 106.75,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/govt-cuts-diesel-kerosene-prices-tk1-litre-july-888521",
+      "publisher": "The Business Standard",
+      "quote": "per litre diesel and kerosene will be sold at Tk106.75 in July.",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/350674/diesel-price-reduced-octane-and-petrol-unchanged"
+    },
+    {
+      "date": "2024-07-01",
+      "product": "kerosene",
+      "price": 106.75,
+      "unit": "litre",
+      "source_url": "https://www.tbsnews.net/bangladesh/energy/govt-cuts-diesel-kerosene-prices-tk1-litre-july-888521",
+      "publisher": "The Business Standard",
+      "quote": "per litre diesel and kerosene will be sold at Tk106.75 in July.",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/power-energy/350674/diesel-price-reduced-octane-and-petrol-unchanged"
+    },
+    {
+      "date": "2024-09-01",
+      "product": "octane",
+      "price": 125,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-decreases-price-of-petroleum-fuels-with-effect-from-sept-1/141923",
+      "publisher": "UNB",
+      "quote": "Price of octane will also be decreased by Tk 6 to 125 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/356736/fuel-prices-reduced"
+    },
+    {
+      "date": "2024-09-01",
+      "product": "petrol",
+      "price": 121,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-decreases-price-of-petroleum-fuels-with-effect-from-sept-1/141923",
+      "publisher": "UNB",
+      "quote": "Price of petrol will be decreased by Tk 6 to Tk 121 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/356736/fuel-prices-reduced"
+    },
+    {
+      "date": "2024-09-01",
+      "product": "diesel",
+      "price": 105.5,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-decreases-price-of-petroleum-fuels-with-effect-from-sept-1/141923",
+      "publisher": "UNB",
+      "quote": "the price of diesel and kerosine at the consumer level will be Tk 105.50 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/356736/fuel-prices-reduced"
+    },
+    {
+      "date": "2024-09-01",
+      "product": "kerosene",
+      "price": 105.5,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/govt-decreases-price-of-petroleum-fuels-with-effect-from-sept-1/141923",
+      "publisher": "UNB",
+      "quote": "the price of diesel and kerosine at the consumer level will be Tk 105.50 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/356736/fuel-prices-reduced"
+    },
+    {
+      "date": "2024-11-01",
+      "product": "diesel",
+      "price": 105,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/diesel-kerosene-prices-cut-by-50p-for-november/146085",
+      "publisher": "UNB",
+      "quote": "The government has reduced the retail prices of diesel and kerosene by Tk 0.50 to Tk 105 per litre"
+    },
+    {
+      "date": "2024-11-01",
+      "product": "kerosene",
+      "price": 105,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/diesel-kerosene-prices-cut-by-50p-for-november/146085",
+      "publisher": "UNB",
+      "quote": "The government has reduced the retail prices of diesel and kerosene by Tk 0.50 to Tk 105 per litre"
+    },
+    {
+      "date": "2025-01-01",
+      "product": "diesel",
+      "price": 104,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Business/diesel-kerosene-prices-reduced-by-tk-1-per-litre-with-effect-from-january-1/150168",
+      "publisher": "UNB",
+      "quote": "per litre of diesel and kerosene will be sold at Tk 104 instead of earlier price of Tk 105",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-01-01",
+      "product": "kerosene",
+      "price": 104,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Business/diesel-kerosene-prices-reduced-by-tk-1-per-litre-with-effect-from-january-1/150168",
+      "publisher": "UNB",
+      "quote": "per litre of diesel and kerosene will be sold at Tk 104 instead of earlier price of Tk 105",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-02-01",
+      "product": "octane",
+      "price": 126,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/fuel-prices-increased-by-tk-1-per-litre-from-feb-1/152446",
+      "publisher": "UNB",
+      "quote": "The price of octane has been set at Tk 126 per litre, up from Tk 125",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-02-01",
+      "product": "petrol",
+      "price": 122,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/fuel-prices-increased-by-tk-1-per-litre-from-feb-1/152446",
+      "publisher": "UNB",
+      "quote": "petrol will now cost Tk 122 per litre, up from Tk 121.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-02-01",
+      "product": "diesel",
+      "price": 105,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/fuel-prices-increased-by-tk-1-per-litre-from-feb-1/152446",
+      "publisher": "UNB",
+      "quote": "Under the new pricing, diesel and kerosene will now cost Tk 105 per litre, up from Tk 104.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-02-01",
+      "product": "kerosene",
+      "price": 105,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/fuel-prices-increased-by-tk-1-per-litre-from-feb-1/152446",
+      "publisher": "UNB",
+      "quote": "Under the new pricing, diesel and kerosene will now cost Tk 105 per litre, up from Tk 104.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-05-01",
+      "product": "octane",
+      "price": 125,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/business/ae89d5413fbd",
+      "publisher": "bdnews24.com",
+      "quote": "octane has been adjusted to Tk 125 per litre from the previous Tk 126.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-05-01",
+      "product": "petrol",
+      "price": 121,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/business/ae89d5413fbd",
+      "publisher": "bdnews24.com",
+      "quote": "Petrol will now cost Tk 121 instead of Tk 122.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-05-01",
+      "product": "diesel",
+      "price": 104,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/business/ae89d5413fbd",
+      "publisher": "bdnews24.com",
+      "quote": "It said the price of diesel and kerosene has been reduced from Tk 105 to Tk 104 per litre.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-05-01",
+      "product": "kerosene",
+      "price": 104,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/business/ae89d5413fbd",
+      "publisher": "bdnews24.com",
+      "quote": "It said the price of diesel and kerosene has been reduced from Tk 105 to Tk 104 per litre.",
+      "cross_check_url": "https://en.ittefaq.com.bd/11710/new-month-new-fuel-price"
+    },
+    {
+      "date": "2025-05-04",
+      "product": "lpg",
+      "price": 119.24,
+      "unit": "kg",
+      "source_url": "https://unb.com.bd/category/Bangladesh/12kg-lpg-price-cut-down-by-tk-19-for-may/158939",
+      "publisher": "UNB",
+      "quote": "the price of per kg LP gas has been lowered to Tk 119.24 for the month of May",
+      "cross_check_url": "https://bdnews24.com/business/a40483c8fad8"
+    },
+    {
+      "date": "2025-06-01",
+      "product": "octane",
+      "price": 122,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/diesel-octane-petrol-prices-cut-kerosene-up-by-tk-10/160996",
+      "publisher": "UNB",
+      "quote": "Octane will be sold at Tk 122 per litre, down from Tk 125, and petrol will cost Tk 118 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/382767/govt-cuts-diesel-octane-petrol-prices-hikes"
+    },
+    {
+      "date": "2025-06-01",
+      "product": "petrol",
+      "price": 118,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/diesel-octane-petrol-prices-cut-kerosene-up-by-tk-10/160996",
+      "publisher": "UNB",
+      "quote": "Octane will be sold at Tk 122 per litre, down from Tk 125, and petrol will cost Tk 118 per litre",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/382767/govt-cuts-diesel-octane-petrol-prices-hikes"
+    },
+    {
+      "date": "2025-06-01",
+      "product": "diesel",
+      "price": 102,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/diesel-octane-petrol-prices-cut-kerosene-up-by-tk-10/160996",
+      "publisher": "UNB",
+      "quote": "With the latest adjustment, diesel will now cost Tk 102 per litre, down from Tk 104.",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/382767/govt-cuts-diesel-octane-petrol-prices-hikes"
+    },
+    {
+      "date": "2025-06-01",
+      "product": "kerosene",
+      "price": 114,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/diesel-octane-petrol-prices-cut-kerosene-up-by-tk-10/160996",
+      "publisher": "UNB",
+      "quote": "Kerosene, however, will now be priced at Tk 114 per litre, up from Tk 104.",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/382767/govt-cuts-diesel-octane-petrol-prices-hikes"
+    },
+    {
+      "date": "2025-12-01",
+      "product": "octane",
+      "price": 124,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-hikes-fuel-prices-by-tk-2-per-litre-from-december/174186",
+      "publisher": "UNB",
+      "quote": "diesel will now cost Tk 104 instead of Tk 102, octane Tk 124 instead of Tk 122,",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/government-hikes-fuel-prices-by-tk-2-per-litre"
+    },
+    {
+      "date": "2025-12-01",
+      "product": "petrol",
+      "price": 120,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-hikes-fuel-prices-by-tk-2-per-litre-from-december/174186",
+      "publisher": "UNB",
+      "quote": "petrol Tk 120 instead of Tk 118, and kerosene Tk 116 instead of Tk 114 per litre.",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/government-hikes-fuel-prices-by-tk-2-per-litre"
+    },
+    {
+      "date": "2025-12-01",
+      "product": "diesel",
+      "price": 104,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-hikes-fuel-prices-by-tk-2-per-litre-from-december/174186",
+      "publisher": "UNB",
+      "quote": "diesel will now cost Tk 104 instead of Tk 102, octane Tk 124 instead of Tk 122,",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/government-hikes-fuel-prices-by-tk-2-per-litre"
+    },
+    {
+      "date": "2025-12-01",
+      "product": "kerosene",
+      "price": 116,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-hikes-fuel-prices-by-tk-2-per-litre-from-december/174186",
+      "publisher": "UNB",
+      "quote": "petrol Tk 120 instead of Tk 118, and kerosene Tk 116 instead of Tk 114 per litre.",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/government-hikes-fuel-prices-by-tk-2-per-litre"
+    },
+    {
+      "date": "2026-01-01",
+      "product": "octane",
+      "price": 122,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-cuts-fuel-prices-by-tk-2-a-litre-at-start-of-2026/176449",
+      "publisher": "UNB",
+      "quote": "the prices of diesel, octane, petrol and kerosene have been reduced to Tk 102, Tk 122, Tk 118 and Tk 114",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-cut-by-tk-2-a-litre-at-start-of-2026"
+    },
+    {
+      "date": "2026-01-01",
+      "product": "petrol",
+      "price": 118,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-cuts-fuel-prices-by-tk-2-a-litre-at-start-of-2026/176449",
+      "publisher": "UNB",
+      "quote": "the prices of diesel, octane, petrol and kerosene have been reduced to Tk 102, Tk 122, Tk 118 and Tk 114",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-cut-by-tk-2-a-litre-at-start-of-2026"
+    },
+    {
+      "date": "2026-01-01",
+      "product": "diesel",
+      "price": 102,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-cuts-fuel-prices-by-tk-2-a-litre-at-start-of-2026/176449",
+      "publisher": "UNB",
+      "quote": "the prices of diesel, octane, petrol and kerosene have been reduced to Tk 102, Tk 122, Tk 118 and Tk 114",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-cut-by-tk-2-a-litre-at-start-of-2026"
+    },
+    {
+      "date": "2026-01-01",
+      "product": "kerosene",
+      "price": 114,
+      "unit": "litre",
+      "source_url": "https://unb.com.bd/category/Bangladesh/bangladesh-cuts-fuel-prices-by-tk-2-a-litre-at-start-of-2026/176449",
+      "publisher": "UNB",
+      "quote": "the prices of diesel, octane, petrol and kerosene have been reduced to Tk 102, Tk 122, Tk 118 and Tk 114",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-cut-by-tk-2-a-litre-at-start-of-2026"
+    },
+    {
+      "date": "2026-02-01",
+      "product": "octane",
+      "price": 120,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/govt-cuts-fuel-prices-by-tk-2-per-litre-for-february",
+      "publisher": "The Financial Express",
+      "quote": "octane at Tk 120, down from Tk 122",
+      "cross_check_url": "https://www.unb.com.bd/category/Bangladesh/fuel-prices-rise-up-to-nearly-36-between-january-and-september-2026/195927"
+    },
+    {
+      "date": "2026-02-01",
+      "product": "petrol",
+      "price": 116,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/govt-cuts-fuel-prices-by-tk-2-per-litre-for-february",
+      "publisher": "The Financial Express",
+      "quote": "petrol at Tk 116, down from Tk 118",
+      "cross_check_url": "https://www.unb.com.bd/category/Bangladesh/fuel-prices-rise-up-to-nearly-36-between-january-and-september-2026/195927"
+    },
+    {
+      "date": "2026-02-01",
+      "product": "diesel",
+      "price": 100,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/govt-cuts-fuel-prices-by-tk-2-per-litre-for-february",
+      "publisher": "The Financial Express",
+      "quote": "diesel will now sell at Tk 100 per litre, down from Tk 102",
+      "cross_check_url": "https://www.unb.com.bd/category/Bangladesh/fuel-prices-rise-up-to-nearly-36-between-january-and-september-2026/195927"
+    },
+    {
+      "date": "2026-02-01",
+      "product": "kerosene",
+      "price": 112,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/govt-cuts-fuel-prices-by-tk-2-per-litre-for-february",
+      "publisher": "The Financial Express",
+      "quote": "kerosene at Tk 112, down from Tk 114",
+      "cross_check_url": "https://www.unb.com.bd/category/Bangladesh/fuel-prices-rise-up-to-nearly-36-between-january-and-september-2026/195927"
+    },
+    {
+      "date": "2026-04-19",
+      "product": "octane",
+      "price": 140,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/bangladesh/36d251e4e519",
+      "publisher": "bdnews24.com",
+      "quote": "Late Saturday, the government set new retail prices: diesel at Tk 115 per litre, octane at Tk 140,",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "note": "Announced late Saturday 18 Apr 2026, effective Sunday 19 Apr."
+    },
+    {
+      "date": "2026-04-19",
+      "product": "petrol",
+      "price": 135,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/bangladesh/36d251e4e519",
+      "publisher": "bdnews24.com",
+      "quote": "petrol at Tk 135 and kerosene at Tk 130, effective from Sunday.",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "note": "Announced late Saturday 18 Apr 2026, effective Sunday 19 Apr."
+    },
+    {
+      "date": "2026-04-19",
+      "product": "diesel",
+      "price": 115,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/bangladesh/36d251e4e519",
+      "publisher": "bdnews24.com",
+      "quote": "Late Saturday, the government set new retail prices: diesel at Tk 115 per litre, octane at Tk 140,",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "note": "Announced late Saturday 18 Apr 2026, effective Sunday 19 Apr."
+    },
+    {
+      "date": "2026-04-19",
+      "product": "kerosene",
+      "price": 130,
+      "unit": "litre",
+      "source_url": "https://bdnews24.com/bangladesh/36d251e4e519",
+      "publisher": "bdnews24.com",
+      "quote": "petrol at Tk 135 and kerosene at Tk 130, effective from Sunday.",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "note": "Announced late Saturday 18 Apr 2026, effective Sunday 19 Apr."
+    },
+    {
+      "date": "2026-06-01",
+      "product": "octane",
+      "price": 145,
+      "unit": "litre",
+      "source_url": "https://www.dhakatribune.com/bangladesh/411451/fuel-prices-raised-in-line-with-global-market",
+      "publisher": "Dhaka Tribune",
+      "quote": "Diesel, Tk115 per liter; Octane, Tk145 per liter; Petrol, Tk140 per liter; Kerosene, Tk135 per liter.",
+      "cross_check_url": "https://bdnews24.com/business/19f39f66a181"
+    },
+    {
+      "date": "2026-06-01",
+      "product": "petrol",
+      "price": 140,
+      "unit": "litre",
+      "source_url": "https://www.dhakatribune.com/bangladesh/411451/fuel-prices-raised-in-line-with-global-market",
+      "publisher": "Dhaka Tribune",
+      "quote": "Diesel, Tk115 per liter; Octane, Tk145 per liter; Petrol, Tk140 per liter; Kerosene, Tk135 per liter.",
+      "cross_check_url": "https://bdnews24.com/business/19f39f66a181"
+    },
+    {
+      "date": "2026-06-01",
+      "product": "kerosene",
+      "price": 135,
+      "unit": "litre",
+      "source_url": "https://www.dhakatribune.com/bangladesh/411451/fuel-prices-raised-in-line-with-global-market",
+      "publisher": "Dhaka Tribune",
+      "quote": "Diesel, Tk115 per liter; Octane, Tk145 per liter; Petrol, Tk140 per liter; Kerosene, Tk135 per liter.",
+      "cross_check_url": "https://bdnews24.com/business/19f39f66a181"
+    },
+    {
+      "date": "2026-09-02",
+      "product": "lpg",
+      "price": 132.12,
+      "unit": "kg",
+      "source_url": "https://bdnews24.com/business/a6857e1286c5",
+      "publisher": "bdnews24.com",
+      "quote": "The retail price of privately marketed LPG, including VAT, has been set at Tk 132.12 per kg for September",
+      "cross_check_url": "https://thefinancialexpress.com.bd/trade/price-of-12kg-lpg-cylinder-cut-by-tk-13-to-tk-1585"
+    },
+    {
+      "date": "2026-09-21",
+      "product": "octane",
+      "price": 165,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "publisher": "The Financial Express",
+      "quote": "prices have risen to Tk 135 per litre for diesel, Tk 155 for kerosene, Tk 160 for petrol and Tk 165 for octane",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/420285/fuel-prices-jump-by-up-to-tk20-a-litre"
+    },
+    {
+      "date": "2026-09-21",
+      "product": "petrol",
+      "price": 160,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "publisher": "The Financial Express",
+      "quote": "prices have risen to Tk 135 per litre for diesel, Tk 155 for kerosene, Tk 160 for petrol and Tk 165 for octane",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/420285/fuel-prices-jump-by-up-to-tk20-a-litre"
+    },
+    {
+      "date": "2026-09-21",
+      "product": "diesel",
+      "price": 135,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "publisher": "The Financial Express",
+      "quote": "prices have risen to Tk 135 per litre for diesel, Tk 155 for kerosene, Tk 160 for petrol and Tk 165 for octane",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/420285/fuel-prices-jump-by-up-to-tk20-a-litre"
+    },
+    {
+      "date": "2026-09-21",
+      "product": "kerosene",
+      "price": 155,
+      "unit": "litre",
+      "source_url": "https://thefinancialexpress.com.bd/trade/fuel-prices-rise-up-to-nearly-36pc-in-9-months",
+      "publisher": "The Financial Express",
+      "quote": "prices have risen to Tk 135 per litre for diesel, Tk 155 for kerosene, Tk 160 for petrol and Tk 165 for octane",
+      "cross_check_url": "https://www.dhakatribune.com/bangladesh/420285/fuel-prices-jump-by-up-to-tk20-a-litre"
+    },
+    {
+      "date": "2026-10-04",
+      "product": "lpg",
+      "price": 153.06,
+      "unit": "kg",
+      "source_url": "https://bdnews24.com/business/zkeavw7sdp",
+      "publisher": "bdnews24.com",
+      "quote": "The retail price of private LPG, including VAT, has been set at Tk 153.06 per kg for October"
+    }
+  ]
+}
