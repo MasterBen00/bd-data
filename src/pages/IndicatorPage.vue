@@ -4,8 +4,10 @@ import { useRoute } from 'vue-router'
 import { COUNTRY_NAMES, PEERS } from '../../shared/countries'
 import { formatChange, formatNumber, formatValue } from '../../shared/format'
 import { INDICATOR_BY_ID, INDICATORS, topicOf } from '../../shared/indicators'
+import { TRACKED_INDICATOR } from '../../shared/revisions'
 import { latestChange, rankIn, type IndicatorData } from '../../shared/transform'
 import IndicatorChart from '../components/IndicatorChart.vue'
+import RevisionHistory from '../components/RevisionHistory.vue'
 import { getIndicator, NotReady } from '../lib/api'
 import { lang, t, tl, vsYear, yr } from '../lib/i18n'
 import { usePageTitle } from '../lib/title'
@@ -14,23 +16,29 @@ import NotFound from './NotFound.vue'
 const route = useRoute()
 const id = computed(() => String(route.params.id))
 const ind = computed(() => INDICATOR_BY_ID[id.value])
+const revision = computed(() => id.value === TRACKED_INDICATOR && typeof route.query.revision === 'string' ? route.query.revision : undefined)
 const data = shallowRef<IndicatorData | null>(null)
 const state = ref<'loading' | 'ok' | 'empty' | 'error'>('loading')
 
 usePageTitle(() => (ind.value ? tl(ind.value.short) : t('notFound')))
 
+let requested = 0
 async function load() {
+  const request = ++requested
   data.value = null
   if (!ind.value) return
   state.value = 'loading'
   try {
-    data.value = await getIndicator(id.value)
+    const result = await getIndicator(id.value, revision.value)
+    if (requested !== request) return
+    data.value = result
     state.value = 'ok'
   } catch (e) {
+    if (requested !== request) return
     state.value = e instanceof NotReady ? 'empty' : 'error'
   }
 }
-watch(id, load, { immediate: true })
+watch([id, revision], load, { immediate: true })
 
 const latest = computed(() => latestChange(data.value?.series.BGD))
 const change = computed(() => (latest.value && ind.value ? formatChange(latest.value, ind.value.unit, lang.value) : null))
@@ -52,6 +60,7 @@ const rank = computed(() => {
 const ordinal = (n: number) => (n === 1 ? '' : n + (n === 2 ? 'nd' : n === 3 ? 'rd' : 'th') + ' ')
 
 const related = computed(() => (ind.value ? INDICATORS.filter((i) => i.topic === ind.value!.topic && i.id !== ind.value!.id) : []))
+const latestQuery = computed(() => ({ ...route.query, revision: undefined }))
 </script>
 
 <template>
@@ -69,9 +78,13 @@ const related = computed(() => (ind.value ? INDICATORS.filter((i) => i.topic ===
 
     <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
       <section class="card p-4 sm:p-6">
+        <div v-if="revision" class="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+          <p>{{ t('dataRevision') }} <time :datetime="revision" class="tabular">{{ revision }}</time></p>
+          <RouterLink :to="{ query: latestQuery }" class="btn btn-ghost btn-sm">{{ t('latestRevision') }}</RouterLink>
+        </div>
         <div v-if="state === 'loading'" class="h-[460px] animate-pulse rounded-2xl bg-surface-2/60" />
         <div v-else-if="state !== 'ok'" class="flex h-60 flex-col items-center justify-center gap-3 text-center text-sm text-muted">
-          <p>{{ state === 'empty' ? t('noData') : t('loadError') }}</p>
+          <p>{{ state === 'empty' ? t(revision ? 'revisionMissing' : 'noData') : t('loadError') }}</p>
           <button class="btn btn-ghost btn-sm" type="button" @click="load">{{ t('retry') }}</button>
         </div>
         <IndicatorChart v-else-if="data" :key="ind.id" :ind="ind" :data="data" />
@@ -106,5 +119,6 @@ const related = computed(() => (ind.value ? INDICATORS.filter((i) => i.topic ===
         </div>
       </aside>
     </div>
+    <RevisionHistory v-if="ind.id === TRACKED_INDICATOR" :revision="revision" />
   </article>
 </template>

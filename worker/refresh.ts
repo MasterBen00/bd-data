@@ -54,7 +54,8 @@ export async function refreshIndicator(db: D1Database, id: string): Promise<Indi
     .prepare(
       `INSERT INTO wb_series (indicator, code, data, wb_last_updated, fetched_at) VALUES (?, ?, ?, ?, ?)
        ON CONFLICT(indicator) DO UPDATE SET code = excluded.code, data = excluded.data,
-         wb_last_updated = excluded.wb_last_updated, fetched_at = excluded.fetched_at`,
+         wb_last_updated = excluded.wb_last_updated, fetched_at = excluded.fetched_at
+       WHERE excluded.fetched_at > wb_series.fetched_at`,
     )
     .bind(ind.id, ind.code, JSON.stringify(data), data.wbLastUpdated, data.fetchedAt)
     .run()

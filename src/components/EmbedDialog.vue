@@ -4,7 +4,7 @@ import { copyText } from '../lib/download'
 import { lang, t } from '../lib/i18n'
 import { theme as siteTheme } from '../lib/theme'
 
-const props = defineProps<{ open: boolean; id: string; range: string; compare: string[]; title: string }>()
+const props = defineProps<{ open: boolean; id: string; range: string; compare: string[]; title: string; revision?: string }>()
 const emit = defineEmits<{ close: [] }>()
 
 const theme = ref<'dark' | 'light'>(siteTheme.value)
@@ -25,6 +25,7 @@ watch(
 const src = computed(() => {
   const q = new URLSearchParams({ range: props.range, theme: theme.value })
   if (props.compare.length) q.set('compare', props.compare.join(','))
+  if (props.revision) q.set('revision', props.revision)
   if (lang.value === 'bn') q.set('lang', 'bn')
   return `${location.origin}/embed/${props.id}?${q}`
 })

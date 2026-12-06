@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { COUNTRIES, COUNTRY_NAMES, isCountry, type CountryCode } from '../../shared/countries'
 import { formatNumber, formatValue, formatYear } from '../../shared/format'
 import { INDICATOR_BY_ID, INDICATORS, TOPICS, type Indicator } from '../../shared/indicators'
+import { revisionDate } from '../../shared/revisions'
 import {
   alignByYear,
   filterRange,
@@ -50,24 +51,29 @@ const display = ref<Display>((['actual', 'indexed', 'dual'] as const).find((d) =
 const range = ref<RangeKey>(isRange(q.range) ? q.range : 'all')
 
 const loaded = shallowRef<Record<string, IndicatorData>>({})
-const failed = ref<string[]>([])
+const failed = ref(new Set<string>())
+const pending = ref(new Set<string>())
 
 const neededIds = computed(() => (mode.value === 'countries' ? [indicatorId.value] : indicatorIds.value))
-watch(
-  neededIds,
-  async (ids) => {
-    for (const id of ids) {
-      if (loaded.value[id]) continue
-      try {
-        const d = await getIndicator(id)
-        loaded.value = { ...loaded.value, [id]: d }
-      } catch {
-        failed.value = [...failed.value, id]
-      }
+const failedSelection = computed(() => neededIds.value.filter((id) => failed.value.has(id)))
+const loadingSelection = computed(() => neededIds.value.some((id) => pending.value.has(id)))
+
+async function loadIndicators(ids: string[]) {
+  await Promise.all(ids.map(async (id) => {
+    if (loaded.value[id] || pending.value.has(id)) return
+    pending.value.add(id)
+    failed.value.delete(id)
+    try {
+      const data = await getIndicator(id)
+      loaded.value = { ...loaded.value, [id]: data }
+    } catch {
+      failed.value.add(id)
+    } finally {
+      pending.value.delete(id)
     }
-  },
-  { immediate: true },
-)
+  }))
+}
+watch(neededIds, loadIndicators, { immediate: true })
 
 // Units must match for "actual" on one axis; dual axis needs exactly two series.
 const units = computed(() => [...new Set(indicatorIds.value.map((i) => INDICATOR_BY_ID[i].unit))])
@@ -163,6 +169,8 @@ function csv() {
     mode.value === 'countries' ? `${INDICATOR_BY_ID[indicatorId.value].name.en} (World Bank code ${INDICATOR_BY_ID[indicatorId.value].code})` : `Country: ${COUNTRY_NAMES[country.value].en}`,
     display.value === 'indexed' ? `Indexed: each series = 100 in ${shaped.value.baseYear}` : 'Actual values',
     'Source: World Bank, World Development Indicators (CC BY 4.0), https://data.worldbank.org',
+    ...[...new Set(lines.value.map((line) => line.ind.id))]
+      .map((id) => `Data revision (${loaded.value[id].code}): ${revisionDate(loaded.value[id])}`),
     `Via Bangladesh in Data, ${location.href}`,
   ]
   downloadText(seriesToCsv(shaped.value.series, labels, comments), `bangladesh-in-data-compare.csv`)
@@ -284,7 +292,7 @@ const view = ref<'chart' | 'table'>('chart')
             <button type="button" :aria-pressed="view === 'chart'" @click="view = 'chart'">{{ t('chart') }}</button>
             <button type="button" :aria-pressed="view === 'table'" @click="view = 'table'">{{ t('table') }}</button>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" @click="csv">{{ t('downloadCsv') }}</button>
+          <button type="button" class="btn btn-ghost btn-sm" :disabled="!lines.length || loadingSelection || !!failedSelection.length" @click="csv">{{ t('downloadCsv') }}</button>
           <button type="button" class="btn btn-ghost btn-sm" @click="share">{{ linkCopied ? t('copied') : t('share') }}</button>
         </div>
       </div>
@@ -293,7 +301,11 @@ const view = ref<'chart' | 'table'>('chart')
         {{ t('indexNote') }} {{ t('baseYear') }}: <b class="font-mono text-fg">{{ yr(shaped.baseYear) }}</b>
       </p>
       <p v-if="display === 'dual'" class="text-xs text-muted">{{ t('dualNote') }}</p>
-      <p v-if="failed.length" class="text-xs text-muted">{{ t('noData') }}</p>
+      <p v-if="loadingSelection" class="text-sm text-muted" role="status">{{ t('loading') }}</p>
+      <div v-if="failedSelection.length" class="flex flex-wrap items-center gap-2 text-sm text-muted">
+        <p role="status">{{ t('loadError') }} {{ failedSelection.map((id) => tl(INDICATOR_BY_ID[id].short)).join(', ') }}</p>
+        <button type="button" class="btn btn-ghost btn-sm" @click="loadIndicators(failedSelection)">{{ t('retry') }}</button>
+      </div>
 
       <EChart v-show="view === 'chart'" :option="option" height="440px" :label="t('compare')" />
       <div v-if="view === 'table'" class="scroll-thin max-h-[440px] overflow-auto rounded-2xl border border-line">

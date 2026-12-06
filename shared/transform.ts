@@ -13,6 +13,7 @@ export interface IndicatorData {
   sourceOrg: string
   wbLastUpdated: string | null // "lastupdated" from the World Bank response
   fetchedAt: string // when our cron fetched it (ISO)
+  revisedAt?: string // first fetch to observe this version, for indicators with archives
   series: SeriesByCountry
 }
 

@@ -1,4 +1,5 @@
 import type { IndicatorData, Series } from '../../shared/transform'
+import type { RevisionChanges } from '../../shared/revisions'
 
 export interface SummaryItem {
   id: string
@@ -44,6 +45,9 @@ export function getJson<T>(path: string): Promise<T> {
   return p
 }
 
-export const getIndicator = (id: string) => getJson<IndicatorData>(`/api/indicator/${id}`)
+export const getIndicator = (id: string, revision?: string) =>
+  getJson<IndicatorData>(`/api/indicator/${id}${revision ? '?revision=' + encodeURIComponent(revision) : ''}`)
+export const getGdpRevisions = () => getJson<string[]>('/api/indicator/gdp/revisions')
+export const getGdpRevision = (date: string) => getJson<RevisionChanges>(`/api/indicator/gdp/revisions/${encodeURIComponent(date)}`)
 export const getSummary = () => getJson<Summary>('/api/summary')
 export const getFx = () => getJson<FxData>('/api/fx')

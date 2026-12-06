@@ -1,6 +1,7 @@
 import { Hono, type Context } from 'hono'
 import { COUNTRIES, COUNTRY_NAMES, type CountryCode } from '../shared/countries'
 import { INDICATOR_BY_ID, INDICATORS } from '../shared/indicators'
+import { changedObservations, revisionDate, TRACKED_INDICATOR } from '../shared/revisions'
 import { latestChange, seriesToCsv, type IndicatorData, type Series } from '../shared/transform'
 import { FX_CURRENCIES, FX_PROVIDER } from './lib/fx'
 import { runTick } from './refresh'
@@ -76,8 +77,19 @@ async function cached(
   return new Response(body, { headers: { ...headers, 'x-cache': 'MISS' } })
 }
 
-const getRow = (env: Env, id: string) =>
-  env.DB.prepare('SELECT data FROM wb_series WHERE indicator = ?').bind(id).first<{ data: string }>()
+function getRow(env: Env, id: string, revision?: string) {
+  if (revision) {
+    return env.DB.prepare("SELECT json_set(data, '$.revisedAt', revised_at) AS data FROM wb_gdp_revisions WHERE revised_at = ?")
+      .bind(revision).first<{ data: string }>()
+  }
+  const query = id === TRACKED_INDICATOR
+    ? "SELECT json_set(data, '$.revisedAt', (SELECT MAX(revised_at) FROM wb_gdp_revisions)) AS data FROM wb_series WHERE indicator = ?"
+    : 'SELECT data FROM wb_series WHERE indicator = ?'
+  return env.DB.prepare(query).bind(id).first<{ data: string }>()
+}
+
+const indicatorVersion = (env: Env, id: string, revision?: string) =>
+  revision ? Promise.resolve(revision) : env.DB.prepare('SELECT fetched_at FROM wb_series WHERE indicator = ?').bind(id).first<string>('fetched_at')
 
 // ---- API ------------------------------------------------------------------------
 
@@ -98,26 +110,30 @@ app.get('/api/summary', (c) =>
 app.get('/api/indicator/:file{[a-z0-9-]+\\.csv}', async (c) => {
   const id = c.req.param('file').replace(/\.csv$/, '')
   const ind = INDICATOR_BY_ID[id]
-  if (!ind) return c.json({ error: 'Unknown indicator' }, 404)
+  const revision = c.req.query('revision')
+  if (!ind || (revision && id !== TRACKED_INDICATOR)) return c.json({ error: 'Unknown indicator or revision' }, 404)
   const res = await cached(
     c,
     'text/csv; charset=utf-8',
     async () => {
-      const row = await getRow(c.env, id)
+      const row = await getRow(c.env, id, revision)
       if (!row) return null
       const d = JSON.parse(row.data) as IndicatorData
       // Bangladesh first, then peers in a fixed order
       const series = Object.fromEntries(COUNTRIES.filter((k) => d.series[k]?.length).map((k) => [k, d.series[k]!])) as Record<string, Series>
       const labels = Object.fromEntries(Object.keys(series).map((k) => [k, COUNTRY_NAMES[k as CountryCode]?.en ?? k]))
+      const chart = new URL(`/indicator/${id}`, c.req.url)
+      if (d.revisedAt) chart.searchParams.set('revision', d.revisedAt)
       return seriesToCsv(series, labels, [
         `${ind.name.en} (World Bank code ${ind.code})`,
         `Source: World Bank, World Development Indicators (CC BY 4.0), https://data.worldbank.org/indicator/${ind.code}`,
         `World Bank last updated: ${d.wbLastUpdated ?? 'unknown'}; fetched ${d.fetchedAt}`,
-        `Via Bangladesh in Data, ${new URL(c.req.url).origin}/indicator/${id}`,
+        `Data revision: ${revisionDate(d)}`,
+        `Via Bangladesh in Data, ${chart.href}`,
       ])
     },
     3600,
-    () => c.env.DB.prepare('SELECT fetched_at FROM wb_series WHERE indicator = ?').bind(id).first<string>('fetched_at'),
+    () => indicatorVersion(c.env, id, revision),
   )
   if (res.ok) res.headers.set('content-disposition', `attachment; filename="bangladesh-${id}.csv"`)
   return res
@@ -125,8 +141,34 @@ app.get('/api/indicator/:file{[a-z0-9-]+\\.csv}', async (c) => {
 
 app.get('/api/indicator/:id', (c) => {
   const id = c.req.param('id')
-  if (!INDICATOR_BY_ID[id]) return c.json({ error: 'Unknown indicator' }, 404)
-  return cached(c, 'application/json', async () => (await getRow(c.env, id))?.data ?? null, 300, () => c.env.DB.prepare('SELECT fetched_at FROM wb_series WHERE indicator = ?').bind(id).first<string>('fetched_at'))
+  const revision = c.req.query('revision')
+  if (!INDICATOR_BY_ID[id] || (revision && id !== TRACKED_INDICATOR)) return c.json({ error: 'Unknown indicator or revision' }, 404)
+  return cached(c, 'application/json', async () => (await getRow(c.env, id, revision))?.data ?? null, 300, () => indicatorVersion(c.env, id, revision))
+})
+
+app.get('/api/indicator/gdp/revisions', (c) =>
+  cached(c, 'application/json', async () => {
+    const { results } = await c.env.DB.prepare('SELECT revised_at FROM wb_gdp_revisions ORDER BY revised_at DESC')
+      .all<{ revised_at: string }>()
+    return JSON.stringify(results.map((row) => row.revised_at))
+  }, 300, () => c.env.DB.prepare('SELECT MAX(revised_at) AS latest FROM wb_gdp_revisions').first<string>('latest')),
+)
+
+app.get('/api/indicator/gdp/revisions/:date', (c) => {
+  const date = c.req.param('date')
+  return cached(c, 'application/json', async () => {
+    const { results: [current, previous] } = await c.env.DB
+      .prepare('SELECT revised_at, data FROM wb_gdp_revisions WHERE revised_at <= ? ORDER BY revised_at DESC LIMIT 2')
+      .bind(date).all<{ revised_at: string; data: string }>()
+    if (!current || current.revised_at !== date) return null
+    const before = previous ? JSON.parse(previous.data) as IndicatorData : null
+    const after = JSON.parse(current.data) as IndicatorData
+    return JSON.stringify({
+      revisedAt: date,
+      previousRevision: previous?.revised_at ?? null,
+      changes: before ? changedObservations(before.series, after.series) : [],
+    })
+  })
 })
 
 async function latestFx(env: Env) {

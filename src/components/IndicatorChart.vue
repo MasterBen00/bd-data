@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { COUNTRY_NAMES, PEERS, type CountryCode, isCountry } from '../../shared/countries'
 import { formatDate, formatValue } from '../../shared/format'
 import type { Indicator } from '../../shared/indicators'
+import { revisionDate } from '../../shared/revisions'
 import { alignByYear, isRange, RANGES, seriesToCsv, type IndicatorData, type RangeKey } from '../../shared/transform'
 import { indicatorOption, visibleCountries, windowed } from '../charts/indicatorChart'
 import { downloadChartPng, downloadText } from '../lib/download'
@@ -32,6 +33,7 @@ const embedOpen = ref(false)
 watch([range, peers], () => {
   if (!props.syncUrl) return
   const query: Record<string, string> = {}
+  if (typeof route.query.revision === 'string') query.revision = route.query.revision
   if (range.value !== 'all') query.range = range.value
   if (peers.value.length) query.compare = peers.value.join(',')
   router.replace({ query })
@@ -70,11 +72,17 @@ const sourceLine = computed(() => {
 
 function csv() {
   const labels = Object.fromEntries(countries.value.map((c) => [c, COUNTRY_NAMES[c].en]))
+  const chart = new URL(`/indicator/${props.ind.id}`, location.origin)
+  if (range.value !== 'all') chart.searchParams.set('range', range.value)
+  const comparisons = countries.value.filter((c) => c !== 'BGD')
+  if (comparisons.length) chart.searchParams.set('compare', comparisons.join(','))
+  if (props.data.revisedAt) chart.searchParams.set('revision', props.data.revisedAt)
   const text = seriesToCsv(win.value, labels, [
     `${props.ind.name.en} (World Bank code ${props.ind.code})`,
     `Source: World Bank, World Development Indicators (CC BY 4.0), https://data.worldbank.org/indicator/${props.ind.code}`,
     `World Bank last updated: ${props.data.wbLastUpdated ?? 'unknown'}`,
-    `Via Bangladesh in Data, ${location.origin}/indicator/${props.ind.id}`,
+    `Data revision: ${revisionDate(props.data)}`,
+    `Via Bangladesh in Data, ${chart.href}`,
   ])
   downloadText(text, `bangladesh-${props.ind.id}${range.value === 'all' ? '' : '-' + range.value}.csv`)
 }
@@ -97,7 +105,7 @@ async function png() {
       frame: {
         title: lang.value === 'bn' ? `বাংলাদেশ: ${tl(props.ind.short)}` : `Bangladesh: ${props.ind.short.en}`,
         subtitle: `${tl(props.ind.unitNote)}  ${span}`,
-        footer: `${t('source')}: World Bank, WDI (${props.ind.code}), CC BY 4.0`,
+        footer: `${t('source')}: World Bank, WDI (${props.ind.code}), CC BY 4.0 · ${t('dataRevision')}: ${revisionDate(props.data)}`,
       },
     })
     await downloadChartPng(opt, `bangladesh-${props.ind.id}.png`)
@@ -184,8 +192,12 @@ defineExpose({ range, peers })
       </span>
       <span class="eyebrow">{{ t('lastUpdated') }}</span>
       <span>{{ sourceLine.updated }} · {{ t('fetched') }} {{ sourceLine.fetched }}</span>
+      <template v-if="data.revisedAt">
+        <span class="eyebrow">{{ t('dataRevision') }}</span>
+        <time :datetime="data.revisedAt" class="tabular" dir="ltr">{{ data.revisedAt }}</time>
+      </template>
     </div>
 
-    <EmbedDialog :open="embedOpen" :id="ind.id" :range="range" :compare="countries.filter((c) => c !== 'BGD')" :title="`Bangladesh: ${ind.short.en}`" @close="embedOpen = false" />
+    <EmbedDialog :open="embedOpen" :id="ind.id" :range="range" :compare="countries.filter((c) => c !== 'BGD')" :revision="route.query.revision ? data.revisedAt : undefined" :title="`Bangladesh: ${ind.short.en}`" @close="embedOpen = false" />
   </div>
 </template>
