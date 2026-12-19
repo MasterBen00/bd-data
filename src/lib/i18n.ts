@@ -42,6 +42,7 @@ const UI = {
   lastUpdated: { en: 'World Bank update', bn: 'বিশ্বব্যাংকের হালনাগাদ' },
   fetched: { en: 'fetched', bn: 'সংগ্রহ' },
   dataRevision: { en: 'Data revision', bn: 'উপাত্তের সংস্করণ' },
+  downloadRevisionCsv: { en: 'Download changes as CSV', bn: 'পরিবর্তনের CSV ডাউনলোড করুন' },
   revisionHistory: { en: 'GDP revision history', bn: 'জিডিপির সংস্করণ ইতিহাস' },
   revisionHelp: { en: 'These timestamps show when Bangladesh in Data first observed each change. GDP values are in current US dollars.', bn: 'বাংলাদেশের উপাত্তে প্রতিটি পরিবর্তন প্রথম সংগ্রহের সময় এখানে দেখানো হয়েছে। জিডিপির মান চলতি মার্কিন ডলারে।' },
   revisionBaseline: { en: 'First archived version. Future revisions will show changes against it.', bn: 'সংরক্ষিত প্রথম সংস্করণ। পরবর্তী সংস্করণের পরিবর্তন এর সঙ্গে তুলনা করা হবে।' },

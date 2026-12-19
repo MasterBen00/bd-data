@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { COUNTRY_NAMES } from '../../shared/countries'
 import type { RevisionChanges } from '../../shared/revisions'
 import { getGdpRevision, getGdpRevisions } from '../lib/api'
+import { downloadText } from '../lib/download'
 import { lang, t, yr } from '../lib/i18n'
 
 const props = defineProps<{ revision?: string }>()
@@ -45,6 +46,18 @@ watch(() => props.revision, (date) => {
   if (date && dates.value.includes(date)) selected.value = date
 })
 
+function downloadChanges() {
+  const revision = details.value
+  if (!revision?.previousRevision) return
+  const rows = [
+    ['country_code', 'observation_year', 'previous_gdp_usd', 'revised_gdp_usd', 'previous_revision', 'revision'],
+    ...revision.changes.map(change => [
+      change.country, change.year, change.before ?? '', change.after ?? '', revision.previousRevision, revision.revisedAt,
+    ]),
+  ]
+  downloadText(rows.map(row => row.join(',')).join('\r\n'), `gdp-revision-${revision.revisedAt.slice(0, 10)}.csv`)
+}
+
 function valueText(value: number | null) {
   return value == null ? t('noObservation') : value.toLocaleString(lang.value === 'bn' ? 'bn-BD' : 'en-US', { maximumSignificantDigits: 21 })
 }
@@ -61,6 +74,7 @@ function valueText(value: number | null) {
           <option v-for="date in dates" :key="date" :value="date">{{ date }}</option>
         </select>
       </label>
+      <button v-if="details?.previousRevision && details.changes.length" type="button" class="btn btn-ghost btn-sm" @click="downloadChanges">{{ t('downloadRevisionCsv') }}</button>
       <RouterLink v-if="selected && selected !== revision" :to="{ query: { ...route.query, revision: selected } }" class="btn btn-ghost btn-sm">{{ t('openRevision') }}</RouterLink>
     </div>
     <p v-if="loading || (selected && !details && !failed)" class="text-sm text-muted" role="status">{{ t('loading') }}</p>
