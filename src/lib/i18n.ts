@@ -52,6 +52,8 @@ const UI = {
   priorValue: { en: 'Previous value', bn: 'আগের মান' },
   revisedValue: { en: 'Revised value', bn: 'সংশোধিত মান' },
   noObservation: { en: 'No value', bn: 'মান নেই' },
+  events: { en: 'Events', bn: 'ঘটনা' },
+  eventsNote: { en: 'Events are shown for context. A marker does not mean the event caused a change in the data.', bn: 'ঘটনাগুলো শুধু প্রেক্ষাপটের জন্য। চিহ্ন থাকার অর্থ এই নয় যে ঘটনাটি উপাত্তে পরিবর্তন ঘটিয়েছে।' },
   units: { en: 'Units', bn: 'একক' },
   definition: { en: 'Definition', bn: 'সংজ্ঞা' },
   year: { en: 'Year', bn: 'বছর' },

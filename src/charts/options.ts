@@ -34,6 +34,8 @@ export interface BuildOptions {
   step?: boolean
   /** Horizontal reference line (e.g. 100 for indexed charts). */
   refLine?: number
+  /** Vertical event markers. Labels run along the line in framed (PNG) charts, where there is no list beside them. */
+  markers?: { x: number; label: string }[]
   /** For PNG export: title, subtitle and footer drawn into the canvas. */
   frame?: { title: string; subtitle: string; footer: string }
   animation?: boolean
@@ -95,6 +97,21 @@ export function buildOption(o: BuildOptions): Record<string, unknown> {
   const { pal, lang } = o
   const isBar = o.kind === 'bar' && o.series.length === 1
   const framed = !!o.frame
+  const markers = o.markers?.length
+    ? o.markers.map((m) => ({
+        xAxis: m.x,
+        lineStyle: { color: pal.muted, type: [3, 3], width: 1, opacity: 0.7 },
+        label: {
+          show: true,
+          formatter: () => m.label,
+          position: framed ? 'insideEndTop' : 'end',
+          distance: framed ? 4 : 3,
+          color: pal.muted,
+          fontFamily: framed ? sans(lang) : mono(lang),
+          fontSize: 11,
+        },
+      }))
+    : null
   const rightPad = o.endLabels ? (lang === 'bn' ? 104 : 96) : 16
   const offsets =
     o.endLabels && !o.dualAxis && o.series.length > 1
@@ -128,7 +145,7 @@ export function buildOption(o: BuildOptions): Record<string, unknown> {
     textStyle: { fontFamily: sans(lang), color: pal.text },
     grid: framed
       ? { left: 72, right: rightPad + 24, top: 120, bottom: 84, containLabel: false }
-      : { left: 8, right: rightPad, top: 16, bottom: 8, containLabel: true },
+      : { left: 8, right: rightPad, top: markers ? 24 : 16, bottom: 8, containLabel: true },
     xAxis: {
       type: o.x === 'year' ? 'value' : 'time',
       min: 'dataMin',
@@ -186,6 +203,7 @@ export function buildOption(o: BuildOptions): Record<string, unknown> {
             borderRadius: 4,
             color: (p: { value: [number, number] }) => (p.value[1] < 0 ? pal.bdRed : s.color),
           },
+          ...(markers && { markLine: { silent: true, symbol: 'none', data: markers } }),
         }
       }
       return {
@@ -230,13 +248,13 @@ export function buildOption(o: BuildOptions): Record<string, unknown> {
             }
           : undefined,
         markLine:
-          o.refLine != null && s === o.series[0]
+          (o.refLine != null || markers) && s === o.series[0]
             ? {
                 silent: true,
                 symbol: 'none',
                 label: { show: false },
                 lineStyle: { color: pal.lineStrong, type: 'solid', width: 1 },
-                data: [{ yAxis: o.refLine }],
+                data: [...(o.refLine != null ? [{ yAxis: o.refLine }] : []), ...(markers ?? [])],
               }
             : undefined,
       }

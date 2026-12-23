@@ -3,12 +3,13 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { COUNTRY_NAMES, PEERS, type CountryCode, isCountry } from '../../shared/countries'
 import { formatDate, formatValue } from '../../shared/format'
+import { eventsFor, eventYear } from '../../shared/events'
 import type { Indicator } from '../../shared/indicators'
 import { revisionDate } from '../../shared/revisions'
 import { alignByYear, isRange, RANGES, seriesToCsv, type IndicatorData, type RangeKey } from '../../shared/transform'
 import { indicatorOption, visibleCountries, windowed } from '../charts/indicatorChart'
 import { downloadChartPng, downloadText } from '../lib/download'
-import { lang, t, tl, yr } from '../lib/i18n'
+import { digits, lang, t, tl, yr } from '../lib/i18n'
 import { useNarrow, usePalette } from '../lib/useChart'
 import EChart from './EChart.vue'
 import EmbedDialog from './EmbedDialog.vue'
@@ -29,6 +30,7 @@ const range = ref<RangeKey>(props.syncUrl && isRange(qRange) ? qRange : 'all')
 const peers = ref<CountryCode[]>(props.syncUrl ? qCompare.filter((c) => c !== 'BGD') : [])
 const view = ref<'chart' | 'table'>('chart')
 const embedOpen = ref(false)
+const showEvents = ref(false)
 
 watch([range, peers], () => {
   if (!props.syncUrl) return
@@ -42,6 +44,7 @@ watch([range, peers], () => {
 const available = computed(() => PEERS.filter((p) => (props.data.series[p]?.length ?? 0) > 0))
 const countries = computed(() => visibleCountries(props.data, props.ind.peers ? peers.value : []))
 const win = computed(() => windowed(props.data, countries.value, range.value))
+const events = computed(() => eventsFor(props.ind.id, win.value))
 
 function toggle(c: CountryCode) {
   peers.value = peers.value.includes(c) ? peers.value.filter((x) => x !== c) : [...peers.value, c]
@@ -57,6 +60,7 @@ const option = computed(() =>
     pal: pal.value,
     narrow: narrow.value,
     plotHeight: parseInt(props.height) - 40,
+    markers: showEvents.value ? events.value.map((e, i) => ({ x: eventYear(e), label: digits(i + 1) })) : undefined,
   }),
 )
 
@@ -102,6 +106,7 @@ async function png() {
       pal: pal.value,
       narrow: false,
       animation: false,
+      markers: showEvents.value ? events.value.map((e) => ({ x: eventYear(e), label: tl(e.name) })) : undefined,
       frame: {
         title: lang.value === 'bn' ? `বাংলাদেশ: ${tl(props.ind.short)}` : `Bangladesh: ${props.ind.short.en}`,
         subtitle: `${tl(props.ind.unitNote)}  ${span}`,
@@ -129,6 +134,7 @@ defineExpose({ range, peers })
           <button type="button" :aria-pressed="view === 'chart'" @click="view = 'chart'">{{ t('chart') }}</button>
           <button type="button" :aria-pressed="view === 'table'" @click="view = 'table'">{{ t('table') }}</button>
         </div>
+        <button v-if="events.length" type="button" class="chip chip-toggle" :aria-pressed="showEvents" @click="showEvents = !showEvents">{{ t('events') }}</button>
         <button type="button" class="btn btn-ghost btn-sm" @click="csv">
           <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /></svg>
           {{ t('downloadCsv') }}
@@ -161,6 +167,19 @@ defineExpose({ range, peers })
     </div>
 
     <EChart v-show="view === 'chart'" :option="option" :height="height" :label="`${tl(ind.name)}, ${t('chart')}`" />
+
+    <section v-if="showEvents && events.length" class="rounded-2xl border border-line p-4 text-sm" :aria-label="t('events')">
+      <ol class="flex flex-col gap-3">
+        <li v-for="(e, i) in events" :key="e.date" class="flex gap-3">
+          <span class="font-mono text-xs leading-5 text-muted">{{ digits(i + 1) }}</span>
+          <div class="prose-data min-w-0">
+            <p><b class="font-semibold">{{ tl(e.name) }}</b> <span class="text-muted">· {{ tl(e.when) }}</span></p>
+            <p class="text-muted">{{ tl(e.detail) }} <a :href="e.source.url" target="_blank" rel="noopener">{{ t('source') }}: {{ e.source.publisher }}</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="mt-3 border-t border-line pt-3 text-xs text-muted">{{ t('eventsNote') }}</p>
+    </section>
 
     <div v-if="view === 'table'" class="scroll-thin max-h-[440px] overflow-auto rounded-2xl border border-line">
       <table class="w-full text-sm tabular">

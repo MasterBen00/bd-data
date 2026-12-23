@@ -17,6 +17,10 @@ Why ExchangeRate-API: it covers BDT, needs no key, allows server-side use and ca
 
 The indicator catalogue (codes, names in both languages, units, chart type) lives in [`shared/indicators.ts`](shared/indicators.ts). Short editorial blurbs there carry no numbers, so they can't go stale; every number on the site comes from the data.
 
+### Event markers
+
+Charts with relevant events have an **Events** toggle, off by default. It adds numbered markers and a matching list with dates and sources in both languages. PNG exports include the markers when the toggle is on; CSV files and embeds never do. The nine events live in [`shared/events.ts`](shared/events.ts). Add one only if its date is stated on a page you have read, and keep the wording neutral: a marker gives context and does not claim a cause.
+
 ### Fuel dataset: scope and gaps
 
 74 entries, Nov 2021 to Oct 2026, each checked against a fetched page (most against two). The government's own sites (bpc.gov.bd, the energy ministry's gazettes, berc.org.bd) could not be fetched during research, so all sources are news reports of the official announcements. Known gaps, deliberately left out rather than guessed:

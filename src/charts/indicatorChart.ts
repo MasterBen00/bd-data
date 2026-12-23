@@ -16,6 +16,7 @@ export interface IndicatorChartInput {
   frame?: { title: string; subtitle: string; footer: string }
   animation?: boolean
   plotHeight?: number
+  markers?: { x: number; label: string }[]
 }
 
 /** Bangladesh plus the selected peers that have data; Bangladesh first. */
@@ -58,6 +59,7 @@ export function indicatorOption(i: IndicatorChartInput) {
     frame: i.frame,
     animation: i.animation,
     plotHeight: i.plotHeight,
+    markers: i.markers,
   })
 }
 
