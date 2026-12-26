@@ -173,3 +173,7 @@ test/                   Vitest unit tests
 ## Licence
 
 Code © Baniamin Shams. Data belongs to its publishers under the licences above: credit the World Bank (CC BY 4.0) and ExchangeRate-API when you reuse charts.
+
+## Licence
+
+The code is open source under the [MIT licence](LICENSE). The data keeps the licences listed under "Data sources and licences".
